@@ -1,2 +1,5 @@
 .vercel
 .env*
+
+# local dev helper, not deployed
+devserver.js
