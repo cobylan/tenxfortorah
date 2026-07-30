@@ -24,7 +24,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; scrollbar-gutter: stable; }
     body {
       margin: 0;
       color: var(--ivory);
@@ -745,28 +745,42 @@
       min-height: 0;
       overflow-y: auto;
       display: grid;
-      place-items: center;
-      padding: clamp(1.5rem, 4vw, 3rem) 0;
+      align-content: safe center;
+      padding-block: clamp(2rem, 6vh, 4rem);
     }
     .ticket-picker[hidden] { display: none; }
-    .ticket-picker-inner { width: min(760px, 100%); text-align: center; }
-    .ticket-lead { max-width: 34rem; margin: 0 auto 2rem; color: var(--muted); font-size: .96rem; }
+    .ticket-picker-inner {
+      width: min(880px, 100%);
+      margin-inline: auto;
+      text-align: center;
+    }
+    /* Rhythm: title and its lead sit tight together, then a generous break
+       before the choices, and the fine print tucks back under the button. */
+    .ticket-picker-inner h2 { margin-bottom: .7rem; }
+    .ticket-lead {
+      max-width: 44ch;
+      margin: 0 auto clamp(2.25rem, 5vh, 3.25rem);
+      color: #cbd3de;
+      font-size: 1rem;
+      text-wrap: pretty;
+    }
     .ticket-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: .7rem;
-      margin-bottom: 1.6rem;
+      gap: .85rem;
+      margin-bottom: clamp(1.75rem, 4vh, 2.5rem);
     }
     .ticket-option {
       display: grid;
       align-content: center;
-      gap: .3rem;
-      padding: 1.35rem .6rem;
+      justify-items: center;
+      gap: .35rem;
+      padding: 1.6rem .7rem 1.45rem;
       border: 1px solid var(--line);
       border-radius: 18px;
       background: var(--glass);
       cursor: pointer;
-      transition: transform .2s, border-color .2s, background .2s, box-shadow .2s;
+      transition: transform .25s cubic-bezier(.22, 1, .36, 1), border-color .25s, background .25s, box-shadow .25s;
     }
     .ticket-option:hover {
       transform: translateY(-3px);
@@ -774,11 +788,11 @@
       background: rgba(212, 170, 88, .09);
       box-shadow: 0 14px 34px rgba(0, 0, 0, .3);
     }
-    .ticket-count { color: var(--gold-light); font-family: var(--serif); font-size: 2.4rem; line-height: 1; }
+    .ticket-count { color: var(--gold-light); font-family: var(--serif); font-size: 2.6rem; line-height: 1; }
     .ticket-unit { color: var(--muted); font-size: .62rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
-    .ticket-price { margin-top: .35rem; color: var(--ivory); font-size: 1.02rem; font-weight: 800; }
-    .ticket-custom { min-width: min(340px, 100%); }
-    .ticket-note { margin: 1.15rem 0 0; color: var(--muted); font-size: .76rem; }
+    .ticket-price { margin-top: .5rem; color: var(--ivory); font-size: 1.05rem; font-weight: 800; }
+    .ticket-custom { min-width: min(360px, 100%); }
+    .ticket-note { margin: 1rem 0 0; color: var(--muted); font-size: .76rem; }
 
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
     .reveal.show { opacity: 1; transform: none; }
@@ -1239,7 +1253,6 @@
       <div class="ticket-picker" id="ticketPicker" hidden>
         <div class="wrap">
           <div class="ticket-picker-inner">
-            <p class="eyebrow">Enter the raffle</p>
             <h2 id="ticket-picker-title">Choose your entry</h2>
             <p class="ticket-lead">Every ticket enters you for a chance to win any of the three prizes. Limit one prize per person.</p>
             <div class="ticket-grid">
