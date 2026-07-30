@@ -670,14 +670,6 @@
     .floating-action span { font-size: .88rem; font-weight: 900; letter-spacing: .08em; line-height: 1.1; text-transform: uppercase; }
     .floating-action small { font-size: .59rem; font-weight: 700; letter-spacing: .14em; opacity: .72; text-transform: uppercase; }
     .floating-action:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0, 0, 0, .24); }
-    /* Tuck the rail away while the reader is moving down the page so it never
-       sits on top of copy; it comes back the moment they scroll up. */
-    .floating-actions { transition: transform .3s ease, opacity .3s ease; }
-    .floating-actions.tucked {
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(calc(100% + 1.5rem));
-    }
     .floating-join { color: var(--navy); background: linear-gradient(135deg, var(--gold-light), var(--gold)); }
     .floating-donate { color: var(--gold-light); background: rgba(7, 17, 31, .93); backdrop-filter: blur(12px); }
     .floating-actions[hidden] { display: none; }
@@ -1483,15 +1475,6 @@
         joinClose.focus();
       });
       joinClose.addEventListener('click', closeForm);
-
-      let lastScroll = window.scrollY;
-      window.addEventListener('scroll', () => {
-        const y = window.scrollY;
-        const atEnd = y + window.innerHeight > document.body.scrollHeight - 240;
-        if (atEnd || y < lastScroll - 4) floatingActions.classList.remove('tucked');
-        else if (y > lastScroll + 4) floatingActions.classList.add('tucked');
-        lastScroll = y;
-      }, { passive: true });
 
       // --- Live campaign totals, pulled from The Chesed Fund ------------------
       const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
