@@ -41,7 +41,7 @@
     }
     body.menu-open { overflow: hidden; }
     a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
+    button { color: inherit; font: inherit; }
     img { display: block; max-width: 100%; }
     section { padding: clamp(4.5rem, 8vw, 7.5rem) 0; }
     h1, h2, h3, p { margin-top: 0; }
@@ -127,22 +127,12 @@
       gap: 1.5rem;
     }
     .brand { display: inline-flex; align-items: center; gap: .75rem; }
-    .brand-mark {
-      width: 42px;
-      height: 42px;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--line-bright);
-      border-radius: 50%;
-      color: var(--gold);
-      font-family: var(--serif);
-      font-size: 1.4rem;
-      font-weight: 700;
+    .brand-logo {
+      width: 178px;
+      height: 64px;
+      object-fit: contain;
+      object-position: left center;
     }
-    .brand-copy b,
-    .brand-copy small { display: block; line-height: 1.12; letter-spacing: .19em; }
-    .brand-copy b { font-size: .92rem; }
-    .brand-copy small { margin-top: .27rem; color: var(--gold); font-size: .65rem; }
     .desktop-nav { display: flex; align-items: center; gap: 1.8rem; }
     .desktop-nav > a:not(.btn) {
       position: relative;
@@ -226,6 +216,16 @@
     .btn-gold:hover { box-shadow: 0 14px 36px rgba(212, 170, 88, .28); }
     .btn-ghost { border-color: rgba(255, 255, 255, .24); background: rgba(255, 255, 255, .025); }
     .btn-ghost:hover { border-color: var(--line-bright); background: rgba(255, 255, 255, .055); }
+    .donate-nav {
+      padding: 0;
+      border: 0;
+      color: #dce2ea;
+      background: none;
+      font-size: .88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .donate-nav:hover { color: var(--gold-light); }
 
     .hero-section {
       position: relative;
@@ -274,136 +274,104 @@
     }
     .hero-orb::before { inset: 2rem; }
     .hero-orb::after { inset: 4.65rem; animation-delay: -2.5s; }
-    .emblem-stage {
+    .x-build {
       position: absolute;
-      z-index: 3;
+      z-index: 2;
       inset: 0;
-      display: grid;
-      place-items: center;
-      animation: emblem-stage-enter .7s cubic-bezier(.22, 1, .36, 1) both;
+      animation: build-spin 9s cubic-bezier(.45, 0, .2, 1) infinite;
     }
-    .emblem-face {
+    .x-particle {
+      --angle: calc(var(--i) * 36deg);
       position: absolute;
+      top: 50%;
+      left: 50%;
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1;
+      opacity: 0;
+      text-shadow: 0 0 15px rgba(212, 170, 88, .42);
+      transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-142px) rotate(calc(var(--angle) * -1)) scale(.45);
+      animation: x-build 9s cubic-bezier(.2, .75, .2, 1) infinite;
+      animation-delay: calc(var(--i) * .14s);
+      will-change: transform, opacity;
+    }
+    .hero-symbol {
+      position: relative;
+      z-index: 3;
+      width: 74%;
+      height: 58%;
       display: grid;
       place-items: center;
-      color: var(--gold);
+    }
+    .hero-x, .hero-torah {
+      position: absolute;
+      font-family: var(--serif);
       line-height: 1;
-      text-shadow: 0 0 38px rgba(212, 170, 88, .14);
+      text-shadow: 0 0 38px rgba(212, 170, 88, .2);
       will-change: transform, opacity;
     }
     .hero-x {
       color: var(--gold);
-      font-family: var(--serif);
       font-size: clamp(8.5rem, 20vw, 13rem);
       font-weight: 600;
-      animation: emblem-x-cycle 8.4s cubic-bezier(.22, 1, .36, 1) infinite;
+      animation: hero-x-pulse 9s ease-in-out infinite;
     }
     .hero-torah {
       direction: rtl;
       unicode-bidi: isolate;
+      color: var(--gold-light);
       font-family: "Times New Roman", "Noto Serif Hebrew", serif;
-      font-size: clamp(4.5rem, 11vw, 7rem);
-      font-weight: 600;
-      letter-spacing: .015em;
+      font-size: clamp(4.4rem, 10vw, 6.4rem);
+      font-weight: 500;
       opacity: 0;
-      animation: emblem-torah-cycle 8.4s cubic-bezier(.22, 1, .36, 1) infinite;
+      transform: scale(.72);
+      animation: torah-reveal 9s ease-in-out infinite;
     }
-    .emblem-orbit {
-      --orbit-radius: 142px;
-      position: absolute;
-      z-index: 2;
-      inset: 0;
-      animation: emblem-orbit-spin 18s linear infinite;
-      will-change: transform;
-    }
-    .orbit-slot {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 0;
-      height: 0;
-      transform: rotate(var(--angle)) translateY(calc(var(--orbit-radius) * -1));
-    }
-    .orbit-x {
-      position: absolute;
-      display: block;
-      color: rgba(240, 210, 143, .82);
-      font-family: var(--serif);
-      font-size: 1rem;
-      font-style: normal;
-      font-weight: 700;
-      line-height: 1;
-      opacity: 0;
-      text-shadow: 0 0 12px rgba(212, 170, 88, .2);
-      transform: translate(-50%, -50%) scale(.25) rotate(-18deg);
-      animation: orbit-x-reveal 8.4s cubic-bezier(.22, 1, .36, 1) infinite;
-      animation-delay: var(--delay);
-      will-change: transform, opacity;
-    }
-    .emblem-particles {
+    .hero-ten-label {
       position: absolute;
       z-index: 4;
-      inset: 0;
-      pointer-events: none;
-    }
-    .emblem-particle {
-      --particle-distance: 82px;
-      position: absolute;
-      top: 50%;
+      bottom: 3rem;
       left: 50%;
-      width: 3px;
-      height: 3px;
-      border-radius: 50%;
-      background: var(--gold-light);
-      box-shadow: 0 0 10px rgba(212, 170, 88, .42);
-      opacity: 0;
-      transform: rotate(var(--angle)) translateY(calc(var(--particle-distance) * -1)) scale(.45);
-      animation: emblem-particle-draw 8.4s cubic-bezier(.22, 1, .36, 1) infinite;
-      animation-delay: var(--delay);
-      will-change: transform, opacity;
+      color: var(--muted);
+      font-size: .64rem;
+      font-weight: 800;
+      letter-spacing: .21em;
+      opacity: .7;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transform: translateX(-50%);
     }
     .hero-orb.is-paused::before,
     .hero-orb.is-paused::after,
+    .hero-orb.is-paused .x-build,
+    .hero-orb.is-paused .x-particle,
     .hero-orb.is-paused .hero-x,
-    .hero-orb.is-paused .hero-torah,
-    .hero-orb.is-paused .emblem-stage,
-    .hero-orb.is-paused .emblem-orbit,
-    .hero-orb.is-paused .orbit-x,
-    .hero-orb.is-paused .emblem-particle {
+    .hero-orb.is-paused .hero-torah {
       animation-play-state: paused;
     }
-    @keyframes emblem-x-cycle {
-      0%, 42% { opacity: 1; transform: scale(1); }
-      47% { opacity: .72; transform: scale(.97, 1.03); }
-      52%, 86% { opacity: 0; transform: scale(.82, 1.04); }
-      91% { opacity: .45; transform: scale(.94); }
-      100% { opacity: 1; transform: scale(1); }
+    @keyframes build-spin {
+      0%, 42% { transform: rotate(-8deg); }
+      60%, 100% { transform: rotate(22deg); }
     }
-    @keyframes emblem-torah-cycle {
-      0%, 46% { opacity: 0; transform: scale(.86); }
-      53%, 84% { opacity: 1; transform: scale(1); }
-      89% { opacity: .4; transform: scale(.96, 1.02); }
-      95%, 100% { opacity: 0; transform: scale(.84); }
+    @keyframes x-build {
+      0%, 5% { opacity: 0; }
+      14%, 42% { opacity: .78; }
+      52% { opacity: 1; transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-74px) rotate(calc(var(--angle) * -1)) scale(1); }
+      62%, 100% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--angle)) translateY(0) rotate(calc(var(--angle) * -1)) scale(.15); }
     }
-    @keyframes emblem-stage-enter {
-      from { opacity: 0; transform: scale(.92); }
-      to { opacity: 1; transform: scale(1); }
+    @keyframes hero-x-pulse {
+      0%, 8% { opacity: .28; transform: scale(.76); }
+      24%, 42% { opacity: 1; transform: scale(1); }
+      48% { opacity: 1; transform: scale(1.12); }
+      61%, 88% { opacity: 0; transform: scale(.48); }
+      100% { opacity: .28; transform: scale(.76); }
     }
-    @keyframes emblem-orbit-spin {
-      to { transform: rotate(360deg); }
-    }
-    @keyframes orbit-x-reveal {
-      0%, 3% { opacity: 0; transform: translate(-50%, -50%) scale(.25) rotate(-18deg); }
-      11%, 88% { opacity: .82; transform: translate(-50%, -50%) scale(1) rotate(0); }
-      96%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(.6) rotate(14deg); }
-    }
-    @keyframes emblem-particle-draw {
-      0%, 42% { opacity: 0; transform: rotate(var(--angle)) translateY(calc(var(--particle-distance) * -1)) scale(.45); }
-      46% { opacity: .72; }
-      52% { opacity: 0; transform: rotate(var(--angle)) translateY(-12px) scale(.15); }
-      53%, 85% { opacity: 0; transform: rotate(var(--angle)) translateY(calc(var(--particle-distance) * -1)) scale(.45); }
-      89% { opacity: .62; }
-      95%, 100% { opacity: 0; transform: rotate(var(--angle)) translateY(-12px) scale(.15); }
+    @keyframes torah-reveal {
+      0%, 52% { opacity: 0; filter: blur(7px); transform: scale(.72); }
+      64%, 86% { opacity: 1; filter: blur(0); transform: scale(1); }
+      94%, 100% { opacity: 0; filter: blur(2px); transform: scale(.9); }
     }
     .scroll-cue {
       position: absolute;
@@ -493,6 +461,7 @@
     }
     .fill {
       width: 0%;
+      transition: width .8s cubic-bezier(.22, 1, .36, 1);
       height: 100%;
       border-radius: inherit;
       background: linear-gradient(90deg, var(--gold), var(--gold-light));
@@ -689,7 +658,102 @@
     .site-footer { padding: 2.4rem 0; border-top: 1px solid var(--line); color: #84909f; text-align: center; }
     .footer-brand { margin-bottom: .35rem; color: #aeb8c7; font-weight: 700; letter-spacing: .12em; }
     .footer-sub { margin-bottom: 0; font-size: .75rem; }
-    .mobile-action-bar { display: none; }
+    .cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+
+    .floating-actions {
+      position: fixed;
+      z-index: 60;
+      right: 1.15rem;
+      bottom: 1.15rem;
+      display: grid;
+      gap: .55rem;
+      filter: drop-shadow(0 16px 28px rgba(0, 0, 0, .34));
+    }
+    .floating-action {
+      display: grid;
+      justify-items: start;
+      gap: .12rem;
+      min-width: 138px;
+      padding: .75rem 1rem;
+      border: 1px solid rgba(212, 170, 88, .5);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s, background .2s;
+    }
+    .floating-action span { font-size: .88rem; font-weight: 900; letter-spacing: .08em; line-height: 1.1; text-transform: uppercase; }
+    .floating-action small { font-size: .59rem; font-weight: 700; letter-spacing: .14em; opacity: .72; text-transform: uppercase; }
+    .floating-action:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0, 0, 0, .24); }
+    .floating-join { color: var(--navy); background: linear-gradient(135deg, var(--gold-light), var(--gold)); }
+    .floating-donate { color: var(--gold-light); background: rgba(7, 17, 31, .93); backdrop-filter: blur(12px); }
+    .floating-actions[hidden] { display: none; }
+
+    .join-lightbox {
+      position: fixed;
+      z-index: 100;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: .5rem;
+      background: rgba(2, 8, 16, .88);
+      backdrop-filter: blur(14px);
+      animation: lightbox-in .22s ease-out;
+    }
+    .join-lightbox[hidden] { display: none; }
+    .join-dialog {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      width: min(1180px, 100%);
+      height: calc(100svh - 1rem);
+      overflow: hidden;
+      border: 1px solid rgba(212, 170, 88, .48);
+      border-radius: 26px;
+      background: var(--navy-soft);
+      box-shadow: 0 35px 120px rgba(0, 0, 0, .62), 0 0 70px rgba(212, 170, 88, .08);
+    }
+    .join-dialog-header {
+      display: grid;
+      grid-template-columns: auto 1fr auto auto;
+      align-items: center;
+      gap: .75rem;
+      min-height: 72px;
+      padding: .45rem .8rem;
+      border-bottom: 1px solid var(--line);
+      background: radial-gradient(circle at 50% 0, rgba(212, 170, 88, .13), transparent 52%), var(--navy-soft);
+    }
+    .join-dialog-header .brand-logo { width: 128px; height: 46px; }
+    .join-dialog-heading { text-align: center; }
+    .join-dialog-heading .eyebrow { margin-bottom: .1rem; }
+    .join-dialog-heading h2 { margin: 0; color: var(--gold-light); font-size: clamp(1.5rem, 2.8vw, 2rem); }
+    .join-popout, .join-close {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line-bright);
+      border-radius: 50%;
+      color: var(--gold-light);
+      background: rgba(255, 255, 255, .035);
+      line-height: 1;
+    }
+    .join-popout { font-size: 1.15rem; }
+    .join-close { font-size: 1.8rem; cursor: pointer; }
+    .join-popout:hover, .join-close:hover { background: rgba(212, 170, 88, .12); }
+    .join-frame-wrap { min-height: 0; padding: .25rem; background: linear-gradient(rgba(212, 170, 88, .05), transparent 10%); }
+    .join-frame { width: 100%; height: 100%; display: block; border: 0; border-radius: 16px; background: #fff; }
+    .join-dialog-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 50px;
+      padding: .55rem 1.15rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .68rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .join-dialog-footer a { color: var(--gold-light); font-weight: 800; }
 
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
     .reveal.show { opacity: 1; transform: none; }
@@ -698,6 +762,7 @@
     @keyframes breathe { 0%, 100% { opacity: .55; transform: scale(.985); } 50% { opacity: 1; transform: scale(1.015); } }
     @keyframes cue { 0%, 100% { opacity: .35; transform: scaleY(.7); transform-origin: top; } 50% { opacity: 1; transform: scaleY(1); } }
     @keyframes ticker { to { transform: translateX(-50%); } }
+    @keyframes lightbox-in { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: scale(1); } }
 
     @media (max-width: 900px) {
       .desktop-nav { display: none; }
@@ -711,9 +776,8 @@
       .hero-orb { width: min(260px, 65vw); }
       .hero-orb::before { inset: 1.35rem; }
       .hero-orb::after { inset: 3.2rem; }
-      .emblem-orbit { --orbit-radius: 92px; }
-      .orbit-x { font-size: .78rem; }
-      .emblem-particle { --particle-distance: 56px; }
+      .x-particle { transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-92px) rotate(calc(var(--angle) * -1)) scale(.45); }
+      .hero-ten-label { bottom: 1.75rem; }
       .scroll-cue { display: none; }
       .grid-two { grid-template-columns: 1fr; }
       .story { gap: 2.5rem; }
@@ -744,48 +808,20 @@
       .memorial { min-height: 350px; }
       .crown-frame { width: 160px; height: 160px; }
       .cta { border-radius: 22px; }
-      .mobile-action-bar {
-        position: fixed;
-        z-index: 60;
-        right: .75rem;
-        bottom: calc(.7rem + env(safe-area-inset-bottom));
-        left: .75rem;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        max-width: 520px;
-        min-height: 72px;
-        margin-inline: auto;
-        overflow: hidden;
-        border: 1px solid rgba(212, 170, 88, .52);
-        border-radius: 20px;
-        background: rgba(5, 15, 28, .94);
-        box-shadow: 0 18px 45px rgba(0, 0, 0, .48);
-        backdrop-filter: blur(18px);
-      }
-      .mobile-action {
-        display: flex;
-        min-width: 0;
-        align-items: center;
-        justify-content: center;
-        flex-direction: column;
-        gap: .15rem;
-        padding: .75rem .6rem;
-        color: var(--text);
-        font-weight: 800;
-        letter-spacing: .13em;
-        line-height: 1.1;
-        text-align: center;
-        text-transform: uppercase;
-      }
-      .mobile-action + .mobile-action { border-left: 1px solid rgba(212, 170, 88, .32); }
-      .mobile-action strong { font-size: .91rem; }
-      .mobile-action small { color: var(--gold-light); font-size: .56rem; letter-spacing: .2em; }
-      .mobile-action-primary {
-        color: #07111f;
-        background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      }
-      .mobile-action-primary small { color: rgba(7, 17, 31, .72); }
-      .mobile-action:focus-visible { position: relative; z-index: 1; outline: 3px solid #fff; outline-offset: -4px; }
+      .floating-actions { grid-template-columns: 1fr 1fr; gap: .5rem; inset: auto .6rem calc(.6rem + env(safe-area-inset-bottom)); }
+      .floating-action { justify-items: center; min-width: 0; padding: .72rem .75rem; border-radius: 14px; }
+      .floating-action small { font-size: .54rem; }
+      .join-lightbox { padding: 0; }
+      .join-dialog { grid-template-rows: auto minmax(0, 1fr); height: 100dvh; border: 0; border-radius: 0; }
+      .join-dialog-header { grid-template-columns: 1fr auto auto; gap: .45rem; min-height: 56px; padding: .3rem .55rem; }
+      .join-dialog-header > .brand { display: none; }
+      .join-dialog-heading { text-align: left; }
+      .join-dialog-heading .eyebrow { display: none; }
+      .join-dialog-heading h2 { font-size: 1.35rem; }
+      .join-popout, .join-close { width: 38px; height: 38px; }
+      .join-frame-wrap { padding: 0; }
+      .join-frame { border-radius: 0; }
+      .join-dialog-footer { display: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -793,8 +829,8 @@
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       .reveal { opacity: 1; transform: none; }
       .ticker-track { animation: none; }
-      .hero-x { opacity: 1; transform: none; }
-      .hero-torah, .emblem-orbit, .emblem-particles { display: none; }
+      .x-build, .hero-x { display: none; }
+      .hero-torah { opacity: 1; filter: none; transform: none; }
     }
   </style>
   <script>document.documentElement.classList.add('js');</script>
@@ -805,8 +841,7 @@
   <header class="site-header" id="siteHeader">
     <div class="wrap nav">
       <a class="brand" href="#home" aria-label="TEN-X FOR TORAH home">
-        <span class="brand-mark" aria-hidden="true">X</span>
-        <span class="brand-copy"><b>TEN-X</b><small>FOR TORAH</small></span>
+        <img class="brand-logo" src="assets/kollel-logo-clean.png" alt="Kollel Zichron Daniel Mordechai" width="616" height="489">
       </a>
 
       <nav class="desktop-nav" aria-label="Primary navigation">
@@ -814,7 +849,8 @@
         <a href="#challenge">Challenge</a>
         <a href="#prizes">Prizes</a>
         <a href="#progress">Progress</a>
-        <a class="btn btn-gold" href="#join">Take the Challenge</a>
+        <button class="donate-nav" type="button" data-open="donate">Donate</button>
+        <button class="btn btn-gold" type="button" data-open="join">Take the Challenge</button>
       </nav>
 
       <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav">
@@ -827,7 +863,8 @@
       <a href="#challenge">Challenge</a>
       <a href="#prizes">Prizes</a>
       <a href="#progress">Progress</a>
-      <a class="btn btn-gold" href="#join">Take the Challenge</a>
+      <button class="btn btn-ghost" type="button" data-open="donate">Donate</button>
+      <button class="btn btn-gold" type="button" data-open="join">Take the Challenge</button>
     </nav>
   </header>
 
@@ -840,38 +877,32 @@
           <p class="hero-subtitle serif">The 10% Giving Challenge</p>
           <p class="lead">This summer, Jewish teens are committing 10% of their earnings to strengthen Torah through Kollel Zichron Daniel Mordechai.</p>
           <div class="hero-actions">
-            <a class="btn btn-gold" href="#join">Take the Challenge <span aria-hidden="true">→</span></a>
+            <button class="btn btn-gold" type="button" data-open="join">Take the Challenge <span aria-hidden="true">→</span></button>
+            <button class="btn btn-ghost" type="button" data-open="donate">Donate Now</button>
             <a class="btn btn-ghost" href="#story">Discover the Story</a>
           </div>
           <p class="hero-note">Honor a legacy · Strengthen Torah · Inspire a generation</p>
         </div>
 
-        <div class="hero-visual reveal" aria-hidden="true">
-          <div class="hero-orb" id="heroEmblem">
-            <div class="emblem-orbit">
-              <span class="orbit-slot" style="--angle: 0deg; --delay: .15s;"><i class="orbit-x">x</i></span>
-              <span class="orbit-slot" style="--angle: 45deg; --delay: .3s;"><i class="orbit-x">x</i></span>
-              <span class="orbit-slot" style="--angle: 90deg; --delay: .45s;"><i class="orbit-x">x</i></span>
-              <span class="orbit-slot" style="--angle: 135deg; --delay: .6s;"><i class="orbit-x">x</i></span>
-              <span class="orbit-slot" style="--angle: 180deg; --delay: .75s;"><i class="orbit-x">x</i></span>
-              <span class="orbit-slot" style="--angle: 225deg; --delay: .9s;"><i class="orbit-x">x</i></span>
-              <span class="orbit-slot" style="--angle: 270deg; --delay: 1.05s;"><i class="orbit-x">x</i></span>
-              <span class="orbit-slot" style="--angle: 315deg; --delay: 1.2s;"><i class="orbit-x">x</i></span>
+        <div class="hero-visual reveal" role="img" aria-label="Ten X marks pulse and build into Torah">
+          <div class="hero-orb" id="heroEmblem" aria-hidden="true">
+            <div class="x-build">
+              <span class="x-particle" style="--i: 0;">X</span>
+              <span class="x-particle" style="--i: 1;">X</span>
+              <span class="x-particle" style="--i: 2;">X</span>
+              <span class="x-particle" style="--i: 3;">X</span>
+              <span class="x-particle" style="--i: 4;">X</span>
+              <span class="x-particle" style="--i: 5;">X</span>
+              <span class="x-particle" style="--i: 6;">X</span>
+              <span class="x-particle" style="--i: 7;">X</span>
+              <span class="x-particle" style="--i: 8;">X</span>
+              <span class="x-particle" style="--i: 9;">X</span>
             </div>
-            <div class="emblem-stage">
-              <span class="emblem-face hero-x">X</span>
-              <span class="emblem-face hero-torah" lang="he" dir="rtl">תורה</span>
+            <div class="hero-symbol">
+              <span class="hero-x">X</span>
+              <span class="hero-torah" lang="he" dir="rtl">תורה</span>
             </div>
-            <div class="emblem-particles">
-              <span class="emblem-particle" style="--angle: 0deg; --delay: 0s;"></span>
-              <span class="emblem-particle" style="--angle: 45deg; --delay: .04s;"></span>
-              <span class="emblem-particle" style="--angle: 90deg; --delay: .08s;"></span>
-              <span class="emblem-particle" style="--angle: 135deg; --delay: .12s;"></span>
-              <span class="emblem-particle" style="--angle: 180deg; --delay: .16s;"></span>
-              <span class="emblem-particle" style="--angle: 225deg; --delay: .2s;"></span>
-              <span class="emblem-particle" style="--angle: 270deg; --delay: .24s;"></span>
-              <span class="emblem-particle" style="--angle: 315deg; --delay: .28s;"></span>
-            </div>
+            <span class="hero-ten-label">10× builds Torah</span>
           </div>
         </div>
       </div>
@@ -879,10 +910,10 @@
     </section>
 
     <div class="stats" aria-label="Campaign overview">
-      <div class="stat"><strong>$20,000</strong><span>Campaign goal</span></div>
+      <div class="stat"><strong id="statGoal">$20,000</strong><span>Campaign goal</span></div>
       <div class="stat"><strong>100</strong><span>Teen goal</span></div>
-      <div class="stat"><strong>$0</strong><span>Raised so far</span></div>
-      <div class="stat"><strong>0</strong><span>Teens joined</span></div>
+      <div class="stat"><strong id="statRaised">$0</strong><span>Raised so far</span></div>
+      <div class="stat"><strong id="statTeens">0</strong><span>Teens joined</span></div>
     </div>
 
     <div class="ticker" aria-label="Campaign messages">
@@ -909,24 +940,24 @@
         <div class="grid-two progress-grid">
           <article class="card reveal">
             <div class="progress-head">
-              <div><p class="eyebrow">Campaign goal</p><div class="big-number">$20,000</div></div>
-              <strong class="percent">0%</strong>
+              <div><p class="eyebrow">Campaign goal</p><div class="big-number" id="goalBig">$20,000</div></div>
+              <strong class="percent" id="raisedPercent">0%</strong>
             </div>
-            <div class="track" role="progressbar" aria-label="Fundraising progress" aria-valuemin="0" aria-valuemax="20000" aria-valuenow="0">
-              <div class="fill"></div>
+            <div class="track" role="progressbar" aria-label="Fundraising progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="raisedTrack">
+              <div class="fill" id="raisedFill"></div>
             </div>
-            <div class="subrow"><span>$0 raised</span><span>$20,000 goal</span></div>
+            <div class="subrow"><span id="raisedLabel">$0 raised</span><span id="goalLabel">$20,000 goal</span></div>
           </article>
 
           <article class="card reveal">
             <div class="progress-head">
               <div><p class="eyebrow">Movement goal</p><div class="big-number">100 Teens</div></div>
-              <strong class="percent">0%</strong>
+              <strong class="percent" id="teensPercent">0%</strong>
             </div>
-            <div class="track" role="progressbar" aria-label="Teen participation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-              <div class="fill"></div>
+            <div class="track" role="progressbar" aria-label="Teen participation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="teensTrack">
+              <div class="fill" id="teensFill"></div>
             </div>
-            <div class="subrow"><span>0 joined</span><span>100-teen goal</span></div>
+            <div class="subrow"><span id="teensLabel">0 joined</span><span>100-teen goal</span></div>
           </article>
         </div>
       </div>
@@ -1140,8 +1171,11 @@
           <p class="eyebrow">This is your moment</p>
           <h2 id="join-title">Ready to take the <span class="gold">TEN-X Challenge?</span></h2>
           <p class="lead">Give 10%. Strengthen Torah. Inspire the next generation.</p>
-          <a class="btn btn-gold" id="joinButton" href="https://thechesedfund.com/kollelzichrondanielmordechailansky/the-10-giving-challenge">Join TEN-X Today <span aria-hidden="true">→</span></a>
-          <p class="cta-status" id="joinStatus">Secure donations are completed through The Chesed Fund.</p>
+          <div class="cta-actions">
+            <button class="btn btn-gold" type="button" data-open="join">Join TEN-X Today <span aria-hidden="true">→</span></button>
+            <button class="btn btn-ghost" type="button" data-open="donate">Donate Now</button>
+          </div>
+          <p class="cta-status">Secure donations are completed through The Chesed Fund — without leaving this page.</p>
         </div>
       </div>
     </section>
@@ -1154,16 +1188,39 @@
     </div>
   </footer>
 
-  <nav class="mobile-action-bar" aria-label="Quick campaign actions">
-    <a class="mobile-action mobile-action-primary" href="#join">
-      <strong>Join</strong>
+  <aside class="floating-actions" id="floatingActions" aria-label="Campaign actions">
+    <button class="floating-action floating-join" type="button" data-open="join">
+      <span>Join</span>
       <small>TEN-X</small>
-    </a>
-    <a class="mobile-action" href="https://thechesedfund.com/kollelzichrondanielmordechailansky/the-10-giving-challenge">
-      <strong>Donate</strong>
+    </button>
+    <button class="floating-action floating-donate" type="button" data-open="donate">
+      <span>Donate</span>
       <small>Support Torah</small>
-    </a>
-  </nav>
+    </button>
+  </aside>
+
+  <div class="join-lightbox" id="joinLightbox" hidden>
+    <section class="join-dialog" role="dialog" aria-modal="true" aria-labelledby="join-dialog-title">
+      <header class="join-dialog-header">
+      <a class="brand" href="#home" aria-label="TEN-X FOR TORAH home">
+          <img class="brand-logo" src="assets/kollel-logo-clean.png" alt="Kollel Zichron Daniel Mordechai" width="616" height="489">
+        </a>
+        <div class="join-dialog-heading">
+          <p class="eyebrow" id="joinDialogEyebrow">Take the challenge</p>
+          <h2 id="join-dialog-title">Join TEN-X Today</h2>
+        </div>
+        <a class="join-popout" id="joinPopout" href="#" target="_blank" rel="noreferrer" aria-label="Open form in a new window">↗</a>
+        <button class="join-close" id="joinClose" type="button" aria-label="Close form">×</button>
+      </header>
+      <div class="join-frame-wrap">
+        <iframe class="join-frame" id="joinFrame" title="The Chesed Fund campaign form" allow="payment"></iframe>
+      </div>
+      <footer class="join-dialog-footer">
+        <span>Give 10% · Strengthen Torah · Inspire a generation</span>
+        <a id="joinPopoutFooter" href="#" target="_blank" rel="noreferrer">Open in a new window ↗</a>
+      </footer>
+    </section>
+  </div>
 
   <script>
     (() => {
@@ -1182,10 +1239,13 @@
       menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
       mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
       document.addEventListener('keydown', event => {
-        if (event.key === 'Escape') {
-          setMenu(false);
-          menuButton.focus();
+        if (event.key !== 'Escape') return;
+        if (!lightbox.hidden) {
+          closeForm();
+          return;
         }
+        setMenu(false);
+        menuButton.focus();
       });
       window.addEventListener('resize', () => {
         if (window.innerWidth > 900) setMenu(false);
@@ -1249,6 +1309,101 @@
       };
       updateCountdown();
       setInterval(updateCountdown, 1000);
+
+      // --- The Chesed Fund donate / join forms, embedded in a lightbox ---------
+      const CHESED_BASE = 'https://thechesedfund.com/kollelzichrondanielmordechailansky/the-10-giving-challenge';
+      const CHESED_URLS = { donate: `${CHESED_BASE}/donate`, join: `${CHESED_BASE}#join` };
+      const COPY = {
+        donate: { eyebrow: 'Strengthen Torah', title: 'Donate to TEN-X', frame: 'Donate to the TEN-X Giving Challenge' },
+        join: { eyebrow: 'Take the challenge', title: 'Join TEN-X Today', frame: 'Join the TEN-X Giving Challenge' }
+      };
+
+      const lightbox = document.getElementById('joinLightbox');
+      const floatingActions = document.getElementById('floatingActions');
+      const joinFrame = document.getElementById('joinFrame');
+      const joinClose = document.getElementById('joinClose');
+      const joinPopout = document.getElementById('joinPopout');
+      const joinPopoutFooter = document.getElementById('joinPopoutFooter');
+      const joinEyebrow = document.getElementById('joinDialogEyebrow');
+      const joinTitle = document.getElementById('join-dialog-title');
+      let lastFocused = null;
+
+      const openForm = (mode) => {
+        const url = CHESED_URLS[mode];
+        if (!url) return;
+        const copy = COPY[mode];
+        lastFocused = document.activeElement;
+        joinFrame.src = url;
+        joinFrame.title = copy.frame;
+        joinPopout.href = url;
+        joinPopoutFooter.href = url;
+        joinPopout.setAttribute('aria-label', `Open ${mode} form in a new window`);
+        joinClose.setAttribute('aria-label', `Close ${mode} form`);
+        joinEyebrow.textContent = copy.eyebrow;
+        joinTitle.textContent = copy.title;
+        lightbox.hidden = false;
+        floatingActions.hidden = true;
+        document.body.classList.add('menu-open');
+        joinClose.focus();
+      };
+
+      const closeForm = () => {
+        if (lightbox.hidden) return;
+        lightbox.hidden = true;
+        floatingActions.hidden = false;
+        joinFrame.removeAttribute('src');
+        document.body.classList.remove('menu-open');
+        if (lastFocused && document.contains(lastFocused)) lastFocused.focus();
+      };
+
+      document.addEventListener('click', event => {
+        const trigger = event.target.closest('[data-open]');
+        if (!trigger) return;
+        event.preventDefault();
+        setMenu(false);
+        openForm(trigger.dataset.open);
+      });
+      joinClose.addEventListener('click', closeForm);
+      lightbox.addEventListener('mousedown', event => {
+        if (event.target === lightbox) closeForm();
+      });
+
+      // --- Live campaign totals, pulled from The Chesed Fund ------------------
+      const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+      const stat = id => document.getElementById(id);
+
+      const applyCampaign = (data) => {
+        const goal = Number(data.goalAmount) || 20000;
+        const raised = Number(data.amountRaised) || 0;
+        const donations = Number(data.donationCount) || 0;
+        const teens = Number(data.teensJoined) || 0;
+        const raisedPercent = goal ? Math.min(100, Math.round(raised / goal * 100)) : 0;
+        const teensPercent = Math.min(100, teens);
+
+        stat('statGoal').textContent = money.format(goal);
+        stat('goalBig').textContent = money.format(goal);
+        stat('statRaised').textContent = money.format(raised);
+        stat('statTeens').textContent = String(teens);
+
+        stat('raisedPercent').textContent = `${raisedPercent}%`;
+        stat('raisedFill').style.width = `${raisedPercent}%`;
+        stat('raisedTrack').setAttribute('aria-valuenow', String(raisedPercent));
+        stat('raisedLabel').textContent = `${money.format(raised)} raised · ${donations} ${donations === 1 ? 'donation' : 'donations'}`;
+        stat('goalLabel').textContent = `${money.format(goal)} goal`;
+
+        stat('teensPercent').textContent = `${teensPercent}%`;
+        stat('teensFill').style.width = `${teensPercent}%`;
+        stat('teensTrack').setAttribute('aria-valuenow', String(teensPercent));
+        stat('teensLabel').textContent = `${teens} joined`;
+      };
+
+      const loadCampaign = () => fetch('/api/campaign', { cache: 'no-store' })
+        .then(response => (response.ok ? response.json() : null))
+        .then(data => { if (data) applyCampaign(data); })
+        .catch(() => { /* keep the numbers already rendered in the markup */ });
+
+      loadCampaign();
+      setInterval(loadCampaign, 60000);
 
     })();
   </script>
