@@ -274,13 +274,136 @@
     }
     .hero-orb::before { inset: 2rem; }
     .hero-orb::after { inset: 4.65rem; animation-delay: -2.5s; }
+    .emblem-stage {
+      position: absolute;
+      z-index: 3;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      animation: emblem-stage-enter .7s cubic-bezier(.22, 1, .36, 1) both;
+    }
+    .emblem-face {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      line-height: 1;
+      text-shadow: 0 0 38px rgba(212, 170, 88, .14);
+      will-change: transform, opacity;
+    }
     .hero-x {
       color: var(--gold);
       font-family: var(--serif);
       font-size: clamp(8.5rem, 20vw, 13rem);
       font-weight: 600;
+      animation: emblem-x-cycle 8.4s cubic-bezier(.22, 1, .36, 1) infinite;
+    }
+    .hero-torah {
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-family: "Times New Roman", "Noto Serif Hebrew", serif;
+      font-size: clamp(4.5rem, 11vw, 7rem);
+      font-weight: 600;
+      letter-spacing: .015em;
+      opacity: 0;
+      animation: emblem-torah-cycle 8.4s cubic-bezier(.22, 1, .36, 1) infinite;
+    }
+    .emblem-orbit {
+      --orbit-radius: 142px;
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      animation: emblem-orbit-spin 18s linear infinite;
+      will-change: transform;
+    }
+    .orbit-slot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      transform: rotate(var(--angle)) translateY(calc(var(--orbit-radius) * -1));
+    }
+    .orbit-x {
+      position: absolute;
+      display: block;
+      color: rgba(240, 210, 143, .82);
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-style: normal;
+      font-weight: 700;
       line-height: 1;
-      text-shadow: 0 0 38px rgba(212, 170, 88, .14);
+      opacity: 0;
+      text-shadow: 0 0 12px rgba(212, 170, 88, .2);
+      transform: translate(-50%, -50%) scale(.25) rotate(-18deg);
+      animation: orbit-x-reveal 8.4s cubic-bezier(.22, 1, .36, 1) infinite;
+      animation-delay: var(--delay);
+      will-change: transform, opacity;
+    }
+    .emblem-particles {
+      position: absolute;
+      z-index: 4;
+      inset: 0;
+      pointer-events: none;
+    }
+    .emblem-particle {
+      --particle-distance: 82px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      box-shadow: 0 0 10px rgba(212, 170, 88, .42);
+      opacity: 0;
+      transform: rotate(var(--angle)) translateY(calc(var(--particle-distance) * -1)) scale(.45);
+      animation: emblem-particle-draw 8.4s cubic-bezier(.22, 1, .36, 1) infinite;
+      animation-delay: var(--delay);
+      will-change: transform, opacity;
+    }
+    .hero-orb.is-paused::before,
+    .hero-orb.is-paused::after,
+    .hero-orb.is-paused .hero-x,
+    .hero-orb.is-paused .hero-torah,
+    .hero-orb.is-paused .emblem-stage,
+    .hero-orb.is-paused .emblem-orbit,
+    .hero-orb.is-paused .orbit-x,
+    .hero-orb.is-paused .emblem-particle {
+      animation-play-state: paused;
+    }
+    @keyframes emblem-x-cycle {
+      0%, 42% { opacity: 1; transform: scale(1); }
+      47% { opacity: .72; transform: scale(.97, 1.03); }
+      52%, 86% { opacity: 0; transform: scale(.82, 1.04); }
+      91% { opacity: .45; transform: scale(.94); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes emblem-torah-cycle {
+      0%, 46% { opacity: 0; transform: scale(.86); }
+      53%, 84% { opacity: 1; transform: scale(1); }
+      89% { opacity: .4; transform: scale(.96, 1.02); }
+      95%, 100% { opacity: 0; transform: scale(.84); }
+    }
+    @keyframes emblem-stage-enter {
+      from { opacity: 0; transform: scale(.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes emblem-orbit-spin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes orbit-x-reveal {
+      0%, 3% { opacity: 0; transform: translate(-50%, -50%) scale(.25) rotate(-18deg); }
+      11%, 88% { opacity: .82; transform: translate(-50%, -50%) scale(1) rotate(0); }
+      96%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(.6) rotate(14deg); }
+    }
+    @keyframes emblem-particle-draw {
+      0%, 42% { opacity: 0; transform: rotate(var(--angle)) translateY(calc(var(--particle-distance) * -1)) scale(.45); }
+      46% { opacity: .72; }
+      52% { opacity: 0; transform: rotate(var(--angle)) translateY(-12px) scale(.15); }
+      53%, 85% { opacity: 0; transform: rotate(var(--angle)) translateY(calc(var(--particle-distance) * -1)) scale(.45); }
+      89% { opacity: .62; }
+      95%, 100% { opacity: 0; transform: rotate(var(--angle)) translateY(-12px) scale(.15); }
     }
     .scroll-cue {
       position: absolute;
@@ -440,12 +563,99 @@
     .step-number { display: block; margin-bottom: 2.2rem; color: var(--gold); font-size: .72rem; font-weight: 800; letter-spacing: .2em; }
     .step p, .prize p { margin-bottom: 0; color: var(--muted); font-size: .94rem; }
 
-    .prizes { display: grid; grid-template-columns: 1.12fr 1fr 1fr; gap: 1rem; margin-top: 2.7rem; }
+    .prizes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1rem; margin-top: 2.7rem; }
     .prize { min-height: 300px; }
     .prize-featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(320px, .75fr);
+      padding: 0;
       border-color: rgba(212, 170, 88, .35);
       background: linear-gradient(145deg, rgba(212, 170, 88, .095), rgba(255, 255, 255, .028));
     }
+    .grand-prize-media {
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border-right: 1px solid rgba(212, 170, 88, .22);
+      background: #061222;
+    }
+    .grand-prize-media img {
+      width: 100%;
+      height: auto;
+      min-height: 0;
+      display: block;
+      aspect-ratio: 3 / 2;
+      object-fit: contain;
+      object-position: center;
+    }
+    .grand-prize-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(1.6rem, 3vw, 2.4rem);
+    }
+    .grand-prize-copy h3 {
+      margin-bottom: .65rem;
+      color: var(--gold-light);
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+    }
+    .grand-prize-lead { color: #e1e6ed !important; font-size: 1rem !important; line-height: 1.6; }
+    .prize-choice-grid { display: grid; gap: 1rem; margin-top: 1.4rem; }
+    .prize-choice-group {
+      padding: 1rem 1.05rem;
+      border: 1px solid rgba(212, 170, 88, .19);
+      border-radius: 16px;
+      background: rgba(0, 0, 0, .13);
+    }
+    .prize-choice-group h4 {
+      margin: 0 0 .65rem;
+      color: var(--gold);
+      font-size: .75rem;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .prize-choice-group ul {
+      margin: 0;
+      padding-left: 1.1rem;
+      color: #d9dfe8;
+      font-size: .84rem;
+      line-height: 1.6;
+    }
+    .prize-choice-group li + li { margin-top: .25rem; }
+    .prize-availability { margin-top: 1rem; font-size: .76rem !important; line-height: 1.5; }
+    .compact-prize-card {
+      padding: 0;
+      overflow: hidden;
+      border-color: rgba(212, 170, 88, .3);
+      background: linear-gradient(145deg, rgba(212, 170, 88, .075), rgba(255, 255, 255, .025));
+    }
+    .compact-prize-media {
+      overflow: hidden;
+      border-bottom: 1px solid rgba(212, 170, 88, .22);
+      background: #061222;
+    }
+    .compact-prize-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 2;
+      object-fit: contain;
+    }
+    .compact-prize-copy { padding: clamp(1.35rem, 2.5vw, 2rem); }
+    .compact-prize-copy h3 {
+      margin-bottom: .55rem;
+      color: var(--gold-light);
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3vw, 2.45rem);
+    }
+    .compact-prize-lead { color: #e1e6ed !important; font-size: .96rem !important; line-height: 1.6; }
+    .compact-prize-card .prize-choice-grid { gap: .8rem; margin-top: 1.15rem; }
+    .compact-prize-card .prize-choice-group { padding: .9rem .95rem; }
+    .compact-prize-card .prize-choice-group li { font-size: .84rem; line-height: 1.4; }
+    .prize-condition { color: var(--muted); font-size: .78em; }
     .prize-value { margin: 2rem 0 1.8rem; color: var(--gold-light); font-family: var(--serif); font-size: clamp(2.7rem, 5vw, 3.8rem); line-height: 1; }
     .rules-note { margin: 1.25rem auto 0; color: var(--muted); font-size: .76rem; text-align: center; }
 
@@ -479,6 +689,7 @@
     .site-footer { padding: 2.4rem 0; border-top: 1px solid var(--line); color: #84909f; text-align: center; }
     .footer-brand { margin-bottom: .35rem; color: #aeb8c7; font-weight: 700; letter-spacing: .12em; }
     .footer-sub { margin-bottom: 0; font-size: .75rem; }
+    .mobile-action-bar { display: none; }
 
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
     .reveal.show { opacity: 1; transform: none; }
@@ -500,6 +711,9 @@
       .hero-orb { width: min(260px, 65vw); }
       .hero-orb::before { inset: 1.35rem; }
       .hero-orb::after { inset: 3.2rem; }
+      .emblem-orbit { --orbit-radius: 92px; }
+      .orbit-x { font-size: .78rem; }
+      .emblem-particle { --particle-distance: 56px; }
       .scroll-cue { display: none; }
       .grid-two { grid-template-columns: 1fr; }
       .story { gap: 2.5rem; }
@@ -507,9 +721,13 @@
       .steps { grid-template-columns: repeat(2, 1fr); }
       .prizes { grid-template-columns: 1fr; }
       .prize { min-height: 0; }
+      .prize-featured { grid-column: auto; grid-template-columns: 1fr; }
+      .grand-prize-media { min-height: 0; border-right: 0; border-bottom: 1px solid rgba(212, 170, 88, .22); }
+      .grand-prize-media img { aspect-ratio: 3 / 2; }
     }
 
     @media (max-width: 640px) {
+      body { padding-bottom: calc(6.4rem + env(safe-area-inset-bottom)); }
       .wrap { width: min(100% - 1.5rem, 1180px); }
       .site-header .btn { min-height: 44px; padding-inline: 1rem; }
       .hero-section { padding-top: 7rem; }
@@ -526,6 +744,48 @@
       .memorial { min-height: 350px; }
       .crown-frame { width: 160px; height: 160px; }
       .cta { border-radius: 22px; }
+      .mobile-action-bar {
+        position: fixed;
+        z-index: 60;
+        right: .75rem;
+        bottom: calc(.7rem + env(safe-area-inset-bottom));
+        left: .75rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        max-width: 520px;
+        min-height: 72px;
+        margin-inline: auto;
+        overflow: hidden;
+        border: 1px solid rgba(212, 170, 88, .52);
+        border-radius: 20px;
+        background: rgba(5, 15, 28, .94);
+        box-shadow: 0 18px 45px rgba(0, 0, 0, .48);
+        backdrop-filter: blur(18px);
+      }
+      .mobile-action {
+        display: flex;
+        min-width: 0;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: .15rem;
+        padding: .75rem .6rem;
+        color: var(--text);
+        font-weight: 800;
+        letter-spacing: .13em;
+        line-height: 1.1;
+        text-align: center;
+        text-transform: uppercase;
+      }
+      .mobile-action + .mobile-action { border-left: 1px solid rgba(212, 170, 88, .32); }
+      .mobile-action strong { font-size: .91rem; }
+      .mobile-action small { color: var(--gold-light); font-size: .56rem; letter-spacing: .2em; }
+      .mobile-action-primary {
+        color: #07111f;
+        background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      }
+      .mobile-action-primary small { color: rgba(7, 17, 31, .72); }
+      .mobile-action:focus-visible { position: relative; z-index: 1; outline: 3px solid #fff; outline-offset: -4px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -533,6 +793,8 @@
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       .reveal { opacity: 1; transform: none; }
       .ticker-track { animation: none; }
+      .hero-x { opacity: 1; transform: none; }
+      .hero-torah, .emblem-orbit, .emblem-particles { display: none; }
     }
   </style>
   <script>document.documentElement.classList.add('js');</script>
@@ -585,7 +847,32 @@
         </div>
 
         <div class="hero-visual reveal" aria-hidden="true">
-          <div class="hero-orb"><span class="hero-x">X</span></div>
+          <div class="hero-orb" id="heroEmblem">
+            <div class="emblem-orbit">
+              <span class="orbit-slot" style="--angle: 0deg; --delay: .15s;"><i class="orbit-x">x</i></span>
+              <span class="orbit-slot" style="--angle: 45deg; --delay: .3s;"><i class="orbit-x">x</i></span>
+              <span class="orbit-slot" style="--angle: 90deg; --delay: .45s;"><i class="orbit-x">x</i></span>
+              <span class="orbit-slot" style="--angle: 135deg; --delay: .6s;"><i class="orbit-x">x</i></span>
+              <span class="orbit-slot" style="--angle: 180deg; --delay: .75s;"><i class="orbit-x">x</i></span>
+              <span class="orbit-slot" style="--angle: 225deg; --delay: .9s;"><i class="orbit-x">x</i></span>
+              <span class="orbit-slot" style="--angle: 270deg; --delay: 1.05s;"><i class="orbit-x">x</i></span>
+              <span class="orbit-slot" style="--angle: 315deg; --delay: 1.2s;"><i class="orbit-x">x</i></span>
+            </div>
+            <div class="emblem-stage">
+              <span class="emblem-face hero-x">X</span>
+              <span class="emblem-face hero-torah" lang="he" dir="rtl">תורה</span>
+            </div>
+            <div class="emblem-particles">
+              <span class="emblem-particle" style="--angle: 0deg; --delay: 0s;"></span>
+              <span class="emblem-particle" style="--angle: 45deg; --delay: .04s;"></span>
+              <span class="emblem-particle" style="--angle: 90deg; --delay: .08s;"></span>
+              <span class="emblem-particle" style="--angle: 135deg; --delay: .12s;"></span>
+              <span class="emblem-particle" style="--angle: 180deg; --delay: .16s;"></span>
+              <span class="emblem-particle" style="--angle: 225deg; --delay: .2s;"></span>
+              <span class="emblem-particle" style="--angle: 270deg; --delay: .24s;"></span>
+              <span class="emblem-particle" style="--angle: 315deg; --delay: .28s;"></span>
+            </div>
+          </div>
         </div>
       </div>
       <a class="scroll-cue" href="#progress">Explore</a>
@@ -713,22 +1000,118 @@
 
         <div class="prizes">
           <article class="card prize prize-featured reveal">
-            <p class="eyebrow">Grand prize</p>
-            <div class="prize-value">$5,000</div>
-            <h3>Luxury Prize</h3>
-            <p>Rolex option for boys or luxury jewelry option for girls, subject to final rules and availability.</p>
+            <div class="grand-prize-media">
+              <img
+                src="assets/grand-prize-luxury-1200x800.png"
+                alt="Grand prize display featuring three luxury watches, two clover-motif bracelets, and a clover-motif necklace"
+                width="1200"
+                height="800"
+                loading="lazy"
+              >
+            </div>
+            <div class="grand-prize-copy">
+              <p class="eyebrow">First place · Choose one</p>
+              <h3>Grand Prize</h3>
+              <p class="grand-prize-lead">The first-place winner chooses one luxury watch or jewelry prize, valued up to $5,000.</p>
+
+              <div class="prize-choice-grid">
+                <section class="prize-choice-group" aria-labelledby="boys-prize-title">
+                  <h4 id="boys-prize-title">Boys — Choose One</h4>
+                  <ul>
+                    <li>Rolex Datejust</li>
+                    <li>Rolex Oyster Perpetual</li>
+                    <li>Cartier Santos</li>
+                  </ul>
+                </section>
+
+                <section class="prize-choice-group" aria-labelledby="girls-prize-title">
+                  <h4 id="girls-prize-title">Girls — Choose One</h4>
+                  <ul>
+                    <li>Van Cleef &amp; Arpels Vintage Alhambra Bracelet</li>
+                    <li>Van Cleef &amp; Arpels Sweet Alhambra Bracelet</li>
+                    <li>Van Cleef &amp; Arpels Vintage Alhambra Necklace</li>
+                  </ul>
+                </section>
+              </div>
+
+              <p class="prize-availability">Prize selection is subject to final availability and the campaign’s official rules.</p>
+            </div>
           </article>
-          <article class="card prize reveal">
-            <p class="eyebrow">Second prize</p>
-            <div class="prize-value">$1,000</div>
-            <h3>Premium Prize</h3>
-            <p>A major second-place reward designed to keep the campaign exciting.</p>
+          <article id="second-prize" class="card prize compact-prize-card reveal">
+            <div class="compact-prize-media">
+              <img
+                src="assets/second-prize-luxury-1200x800.png"
+                alt="Second prize display featuring three automatic watches, one smartwatch, two bracelets, one luxury wallet, and one luxury card holder"
+                width="1200"
+                height="800"
+                loading="lazy"
+              >
+            </div>
+            <div class="compact-prize-copy">
+              <p class="eyebrow">Second place · Choose one</p>
+              <h3>Second Prize</h3>
+              <p class="compact-prize-lead">The second-place winner chooses one premium watch, tech, jewelry, or accessory prize, valued up to $1,000.</p>
+
+              <div class="prize-choice-grid">
+                <section class="prize-choice-group" aria-labelledby="boys-second-prize-title">
+                  <h4 id="boys-second-prize-title">Boys — Choose One</h4>
+                  <ul>
+                    <li>Tissot PRX Powermatic 80</li>
+                    <li>Hamilton Khaki Automatic</li>
+                    <li>TAG Heuer Formula 1 <span class="prize-condition">(pre-owned)</span></li>
+                    <li>Apple Watch Ultra <span class="prize-condition">(or latest standard Apple Watch, if preferred)</span></li>
+                  </ul>
+                </section>
+                <section class="prize-choice-group" aria-labelledby="girls-second-prize-title">
+                  <h4 id="girls-second-prize-title">Girls — Choose One</h4>
+                  <ul>
+                    <li>Tiffany &amp; Co. Return to Tiffany Bracelet</li>
+                    <li>David Yurman Cable Bracelet</li>
+                    <li>Gucci Marmont Wallet</li>
+                    <li>Louis Vuitton Card Holder</li>
+                  </ul>
+                </section>
+              </div>
+              <p class="prize-availability">Prize selection is subject to final availability and the campaign’s official rules.</p>
+            </div>
           </article>
-          <article class="card prize reveal">
-            <p class="eyebrow">Third prize</p>
-            <div class="prize-value">$500</div>
-            <h3>Third Prize</h3>
-            <p>Another opportunity for a participant in the TEN-X movement to win.</p>
+          <article id="third-prize" class="card prize compact-prize-card reveal">
+            <div class="compact-prize-media">
+              <img
+                src="assets/third-prize-luxury-1200x800.png"
+                alt="Third prize display featuring two pairs of sunglasses, one watch, one men's wallet, one wristlet, one jewelry set, and two women's wallets"
+                width="1200"
+                height="800"
+                loading="lazy"
+              >
+            </div>
+            <div class="compact-prize-copy">
+              <p class="eyebrow">Third place · Choose one</p>
+              <h3>Third Prize</h3>
+              <p class="compact-prize-lead">The third-place winner chooses one premium watch, eyewear, jewelry, wallet, or accessory prize, valued up to $500.</p>
+
+              <div class="prize-choice-grid">
+                <section class="prize-choice-group" aria-labelledby="boys-third-prize-title">
+                  <h4 id="boys-third-prize-title">Boys — Choose One</h4>
+                  <ul>
+                    <li>Ray-Ban Sunglasses</li>
+                    <li>Citizen Eco-Drive Watch</li>
+                    <li>Coach Wallet</li>
+                    <li>Oakley Sunglasses</li>
+                  </ul>
+                </section>
+                <section class="prize-choice-group" aria-labelledby="girls-third-prize-title">
+                  <h4 id="girls-third-prize-title">Girls — Choose One</h4>
+                  <ul>
+                    <li>Coach Wristlet</li>
+                    <li>Kendra Scott Jewelry Set</li>
+                    <li>Tory Burch Wallet</li>
+                    <li>Marc Jacobs Wallet</li>
+                  </ul>
+                </section>
+              </div>
+              <p class="prize-availability">Prize selection is subject to final availability and the campaign’s official rules.</p>
+            </div>
           </article>
         </div>
         <p class="rules-note">Prize participation is subject to the campaign’s final official rules, eligibility requirements, and applicable law.</p>
@@ -746,6 +1129,7 @@
             <div class="timebox"><strong id="minutes">00</strong><span>Minutes</span></div>
             <div class="timebox"><strong id="seconds">00</strong><span>Seconds</span></div>
           </div>
+          <p class="rules-note">Campaign ends August 19, 2026 at 11:59 PM ET.</p>
         </div>
       </div>
     </section>
@@ -756,8 +1140,8 @@
           <p class="eyebrow">This is your moment</p>
           <h2 id="join-title">Ready to take the <span class="gold">TEN-X Challenge?</span></h2>
           <p class="lead">Give 10%. Strengthen Torah. Inspire the next generation.</p>
-          <button class="btn btn-gold" id="joinButton" type="button">Join TEN-X Today <span aria-hidden="true">→</span></button>
-          <p class="cta-status" id="joinStatus" role="status">The donation link will be connected when the campaign page is ready.</p>
+          <a class="btn btn-gold" id="joinButton" href="https://thechesedfund.com/kollelzichrondanielmordechailansky/the-10-giving-challenge">Join TEN-X Today <span aria-hidden="true">→</span></a>
+          <p class="cta-status" id="joinStatus">Secure donations are completed through The Chesed Fund.</p>
         </div>
       </div>
     </section>
@@ -769,6 +1153,17 @@
       <p class="footer-sub">The 10% Giving Challenge · Benefiting Kollel Zichron Daniel Mordechai</p>
     </div>
   </footer>
+
+  <nav class="mobile-action-bar" aria-label="Quick campaign actions">
+    <a class="mobile-action mobile-action-primary" href="#join">
+      <strong>Join</strong>
+      <small>TEN-X</small>
+    </a>
+    <a class="mobile-action" href="https://thechesedfund.com/kollelzichrondanielmordechailansky/the-10-giving-challenge">
+      <strong>Donate</strong>
+      <small>Support Torah</small>
+    </a>
+  </nav>
 
   <script>
     (() => {
@@ -815,6 +1210,14 @@
         revealItems.forEach(item => revealObserver.observe(item));
       }
 
+      const heroEmblem = document.getElementById('heroEmblem');
+      if (!reducedMotion && heroEmblem && 'IntersectionObserver' in window) {
+        const emblemObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => heroEmblem.classList.toggle('is-paused', !entry.isIntersecting));
+        }, { threshold: .01, rootMargin: '180px 0px' });
+        emblemObserver.observe(heroEmblem);
+      }
+
       const navLinks = [...document.querySelectorAll('.desktop-nav > a:not(.btn)')];
       const sections = navLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
       if ('IntersectionObserver' in window) {
@@ -830,12 +1233,7 @@
         sections.forEach(section => sectionObserver.observe(section));
       }
 
-      const countdownKey = 'tenx-countdown-end';
-      let end = Number(sessionStorage.getItem(countdownKey));
-      if (!end || end < Date.now()) {
-        end = Date.now() + 30 * 24 * 60 * 60 * 1000;
-        sessionStorage.setItem(countdownKey, String(end));
-      }
+      const end = new Date('2026-08-19T23:59:00-04:00').getTime();
       const fields = {
         days: document.getElementById('days'),
         hours: document.getElementById('hours'),
@@ -852,13 +1250,6 @@
       updateCountdown();
       setInterval(updateCountdown, 1000);
 
-      const joinButton = document.getElementById('joinButton');
-      const joinStatus = document.getElementById('joinStatus');
-      joinButton.addEventListener('click', () => {
-        joinStatus.textContent = 'The campaign donation page is not connected yet. Once the live link is added, this button will take participants directly there.';
-        joinButton.textContent = 'Donation Link Coming Soon';
-        joinButton.setAttribute('aria-disabled', 'true');
-      });
     })();
   </script>
 </body>
