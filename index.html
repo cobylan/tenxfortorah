@@ -6,6 +6,24 @@
   <meta name="theme-color" content="#07111f">
   <meta name="description" content="TEN-X FOR TORAH — The 10% Giving Challenge inspiring Jewish teens to support Torah through Kollel Zichron Daniel Mordechai.">
   <title>TEN-X FOR TORAH — The 10% Giving Challenge</title>
+
+  <!-- ==========================================================
+       HOW MANY TEENS HAVE JOINED — BACKUP NUMBER
+
+       Normally you do NOT need to touch this. The live number comes
+       from the Google Sheet (see api/campaign.js for the sheet link),
+       and editing that sheet updates the site within a minute or two.
+
+       This line is only the backup, used if the sheet cannot be
+       reached. Keep it roughly current so the page never shows
+       something badly out of date:
+
+           window.TEENS_JOINED = 12;
+
+       Money raised and donation counts always come from The Chesed
+       Fund automatically and are never set by hand.
+       ========================================================== -->
+  <script>window.TEENS_JOINED = 0;</script>
   <style>
     :root {
       --navy: #07111f;
@@ -1480,36 +1498,50 @@
       const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
       const stat = id => document.getElementById(id);
 
-      const applyCampaign = (data) => {
+      // Teens joined comes from the Google Sheet via /api/campaign when that is
+      // reachable, and from the TEENS_JOINED line at the top of this file when
+      // it is not. The Chesed Fund has no sign-up count, so it is never scraped.
+      let teensFromSheet = null;
+      const renderTeens = () => {
+        const teens = Math.max(0, Number(teensFromSheet ?? window.TEENS_JOINED) || 0);
+        const percent = Math.min(100, teens);
+        stat('statTeens').textContent = String(teens);
+        stat('teensPercent').textContent = `${percent}%`;
+        stat('teensFill').style.width = `${percent}%`;
+        stat('teensTrack').setAttribute('aria-valuenow', String(percent));
+        stat('teensLabel').textContent = `${teens} joined`;
+      };
+
+      const renderMoney = (data) => {
         const goal = Number(data.goalAmount) || 20000;
         const raised = Number(data.amountRaised) || 0;
         const donations = Number(data.donationCount) || 0;
-        const teens = Number(data.teensJoined) || 0;
-        const raisedPercent = goal ? Math.min(100, Math.round(raised / goal * 100)) : 0;
-        const teensPercent = Math.min(100, teens);
+        const percent = goal ? Math.min(100, Math.round(raised / goal * 100)) : 0;
 
         stat('statGoal').textContent = money.format(goal);
         stat('goalBig').textContent = money.format(goal);
         stat('statRaised').textContent = money.format(raised);
-        stat('statTeens').textContent = String(teens);
 
-        stat('raisedPercent').textContent = `${raisedPercent}%`;
-        stat('raisedFill').style.width = `${raisedPercent}%`;
-        stat('raisedTrack').setAttribute('aria-valuenow', String(raisedPercent));
+        stat('raisedPercent').textContent = `${percent}%`;
+        stat('raisedFill').style.width = `${percent}%`;
+        stat('raisedTrack').setAttribute('aria-valuenow', String(percent));
         stat('raisedLabel').textContent = `${money.format(raised)} raised · ${donations} ${donations === 1 ? 'donation' : 'donations'}`;
         stat('goalLabel').textContent = `${money.format(goal)} goal`;
-
-        stat('teensPercent').textContent = `${teensPercent}%`;
-        stat('teensFill').style.width = `${teensPercent}%`;
-        stat('teensTrack').setAttribute('aria-valuenow', String(teensPercent));
-        stat('teensLabel').textContent = `${teens} joined`;
       };
 
       const loadCampaign = () => fetch('/api/campaign', { cache: 'no-store' })
         .then(response => (response.ok ? response.json() : null))
-        .then(data => { if (data) applyCampaign(data); })
+        .then(data => {
+          if (!data) return;
+          renderMoney(data);
+          if (typeof data.teensJoined === 'number') {
+            teensFromSheet = data.teensJoined;
+            renderTeens();
+          }
+        })
         .catch(() => { /* keep the numbers already rendered in the markup */ });
 
+      renderTeens();
       loadCampaign();
       setInterval(loadCampaign, 60000);
 
