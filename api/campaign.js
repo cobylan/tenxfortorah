@@ -20,7 +20,8 @@
 // Leave it as an empty string and the site falls back to the TEENS_JOINED
 // number at the top of index.html.
 // ---------------------------------------------------------------------------
-const TEENS_SHEET_CSV_URL = process.env.TEENS_SHEET_CSV_URL || '';
+const TEENS_SHEET_CSV_URL = process.env.TEENS_SHEET_CSV_URL
+  || 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS7f7KRoGEjVrj7mE8JnGIQ9t0Hq-rIb6OGPg2nlUKKHjlFriwTGW2f-K3uE80PTZxQDeWghEwWndvy/pub?output=csv';
 
 const CAMPAIGN_URL = 'https://thechesedfund.com/kollelzichrondanielmordechailansky/the-10-giving-challenge';
 const GOAL_FALLBACK_CENTS = 2000000;
