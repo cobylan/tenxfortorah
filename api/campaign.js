@@ -4,17 +4,14 @@
 // server state in a __NEXT_DATA__ script tag. We read the numbers straight out
 // of that blob and hand them to the front end as clean JSON.
 //
-// "Teens joined" has no source on The Chesed Fund side (teams are disabled on
-// this campaign), so it is a manual number: set TEENS_JOINED in the Vercel
-// project env and redeploy, or leave it unset for 0.
+// "Teens joined" is NOT here. The Chesed Fund has no sign-up count to read, so
+// that number is hand-set at the top of index.html — one line, clearly marked.
 
 const CAMPAIGN_URL = 'https://thechesedfund.com/kollelzichrondanielmordechailansky/the-10-giving-challenge';
 const GOAL_FALLBACK_CENTS = 2000000;
 const STATE_RE = /<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/;
 
 module.exports = async (req, res) => {
-  const teensJoined = Number(process.env.TEENS_JOINED) || 0;
-
   try {
     const response = await fetch(CAMPAIGN_URL, {
       headers: { 'user-agent': 'Mozilla/5.0 (compatible; TenXForTorah/1.0; +https://github.com/cobylan/tenxfortorah)' }
@@ -32,7 +29,6 @@ module.exports = async (req, res) => {
       amountRaised: (cause.amount_funded_cents || 0) / 100,
       donationCount: cause.captured_donations_count || 0,
       goalAmount: (cause.goal_amount_cents || GOAL_FALLBACK_CENTS) / 100,
-      teensJoined,
       source: 'thechesedfund'
     });
   } catch (error) {
@@ -42,7 +38,6 @@ module.exports = async (req, res) => {
       amountRaised: 0,
       donationCount: 0,
       goalAmount: GOAL_FALLBACK_CENTS / 100,
-      teensJoined,
       source: 'fallback',
       error: error.message
     });
