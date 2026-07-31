@@ -8,16 +8,20 @@
   <title>TEN-X FOR TORAH — The 10% Giving Challenge</title>
 
   <!-- ==========================================================
-       HOW MANY TEENS HAVE JOINED
+       HOW MANY TEENS HAVE JOINED — BACKUP NUMBER
 
-       Change the number below, then save. That is the whole job.
-       Example: to show 12 teens, make the line read
+       Normally you do NOT need to touch this. The live number comes
+       from the Google Sheet (see api/campaign.js for the sheet link),
+       and editing that sheet updates the site within a minute or two.
+
+       This line is only the backup, used if the sheet cannot be
+       reached. Keep it roughly current so the page never shows
+       something badly out of date:
 
            window.TEENS_JOINED = 12;
 
-       Money raised and donation counts come from The Chesed Fund
-       automatically — this number is the only one set by hand,
-       because The Chesed Fund has no sign-up count to read.
+       Money raised and donation counts always come from The Chesed
+       Fund automatically and are never set by hand.
        ========================================================== -->
   <script>window.TEENS_JOINED = 0;</script>
   <style>
@@ -1494,10 +1498,12 @@
       const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
       const stat = id => document.getElementById(id);
 
-      // Teens joined is hand-set at the top of this file; The Chesed Fund has
-      // no sign-up count to read, so it never arrives with the money figures.
+      // Teens joined comes from the Google Sheet via /api/campaign when that is
+      // reachable, and from the TEENS_JOINED line at the top of this file when
+      // it is not. The Chesed Fund has no sign-up count, so it is never scraped.
+      let teensFromSheet = null;
       const renderTeens = () => {
-        const teens = Math.max(0, Number(window.TEENS_JOINED) || 0);
+        const teens = Math.max(0, Number(teensFromSheet ?? window.TEENS_JOINED) || 0);
         const percent = Math.min(100, teens);
         stat('statTeens').textContent = String(teens);
         stat('teensPercent').textContent = `${percent}%`;
@@ -1525,7 +1531,14 @@
 
       const loadCampaign = () => fetch('/api/campaign', { cache: 'no-store' })
         .then(response => (response.ok ? response.json() : null))
-        .then(data => { if (data) renderMoney(data); })
+        .then(data => {
+          if (!data) return;
+          renderMoney(data);
+          if (typeof data.teensJoined === 'number') {
+            teensFromSheet = data.teensJoined;
+            renderTeens();
+          }
+        })
         .catch(() => { /* keep the numbers already rendered in the markup */ });
 
       renderTeens();
