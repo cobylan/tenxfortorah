@@ -23,7 +23,7 @@
        Money raised and donation counts always come from The Chesed
        Fund automatically and are never set by hand.
        ========================================================== -->
-  <script>window.TEENS_JOINED = 5;</script>
+  <script>window.TEENS_JOINED = 3;</script>
   <style>
     :root {
       --navy: #07111f;
@@ -61,7 +61,9 @@
     a { color: inherit; text-decoration: none; }
     button { color: inherit; font: inherit; }
     img { display: block; max-width: 100%; }
-    section { padding: clamp(4.5rem, 8vw, 7.5rem) 0; }
+    /* Page-level sections only. Nested <section> elements (prize choice
+       groups, sponsor tiers, the dialog) must not inherit page padding. */
+    main > section { padding: clamp(4.5rem, 8vw, 7.5rem) 0; }
     h1, h2, h3, p { margin-top: 0; }
     h1, h2 { font-family: var(--serif); text-wrap: balance; }
     h1 {
@@ -538,7 +540,50 @@
     .step-number { display: block; margin-bottom: 2.2rem; color: var(--gold); font-size: .72rem; font-weight: 800; letter-spacing: .2em; }
     .step p, .prize p { margin-bottom: 0; color: var(--muted); font-size: .94rem; }
 
-    .prizes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1rem; margin-top: 2.7rem; }
+    /* Deliberately quiet: it sits between the section heading and the prize
+       cards, so it has to read as a credit line, not a third headline. */
+    .sponsors {
+      margin-top: 2.4rem;
+      padding: 1.5rem clamp(1rem, 3vw, 2rem);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, .022);
+      text-align: center;
+    }
+    .sponsors[hidden] { display: none; }
+    .sponsors-title {
+      margin-bottom: .3rem;
+      color: var(--gold);
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .26em;
+      text-transform: uppercase;
+    }
+    .sponsors-note { margin-bottom: 1.4rem; color: var(--muted); font-size: .82rem; }
+    .sponsor-tiers {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem clamp(1.5rem, 5vw, 3.5rem);
+    }
+    .sponsor-tier { min-width: 9rem; }
+    .sponsor-tier[hidden] { display: none; }
+    .sponsor-tier h4 {
+      margin-bottom: .55rem;
+      padding-bottom: .45rem;
+      border-bottom: 1px solid var(--line);
+      font-size: .6rem;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .sponsor-tier ul { margin: 0; padding: 0; list-style: none; }
+    .sponsor-tier li { color: #dfe5ee; font-size: .92rem; line-height: 1.55; }
+    .tier-platinum h4 { color: #eef2f8; }
+    .tier-gold h4 { color: var(--gold-light); }
+    .tier-silver h4 { color: #b9c3d1; }
+
+    .prizes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1rem; margin-top: 1.6rem; }
     .prize { min-height: 300px; }
     .prize-featured {
       grid-column: 1 / -1;
@@ -1087,6 +1132,25 @@
           <h2 id="prizes-title">Give for the mitzvah. <em class="gold">Celebrate the impact.</em></h2>
         </div>
 
+        <aside class="sponsors reveal" id="sponsors" aria-labelledby="sponsors-title" hidden>
+          <h3 class="sponsors-title" id="sponsors-title">Founding sponsors</h3>
+          <p class="sponsors-note">The people who made these prizes possible.</p>
+          <div class="sponsor-tiers">
+            <section class="sponsor-tier tier-platinum" data-tier="platinum" hidden>
+              <h4>Platinum</h4>
+              <ul></ul>
+            </section>
+            <section class="sponsor-tier tier-gold" data-tier="gold" hidden>
+              <h4>Gold</h4>
+              <ul></ul>
+            </section>
+            <section class="sponsor-tier tier-silver" data-tier="silver" hidden>
+              <h4>Silver</h4>
+              <ul></ul>
+            </section>
+          </div>
+        </aside>
+
         <div class="prizes">
           <article class="card prize prize-featured reveal">
             <div class="grand-prize-media">
@@ -1529,6 +1593,28 @@
         stat('goalLabel').textContent = `${money.format(goal)} goal`;
       };
 
+      // Sponsor names come from columns B, C and D of the same sheet. Names are
+      // written with textContent, never innerHTML — the sheet is outside data.
+      const sponsorsBlock = document.getElementById('sponsors');
+
+      const renderSponsors = (sponsors) => {
+        let anyNames = false;
+
+        sponsorsBlock.querySelectorAll('.sponsor-tier').forEach(section => {
+          const names = Array.isArray(sponsors?.[section.dataset.tier]) ? sponsors[section.dataset.tier] : [];
+          const list = section.querySelector('ul');
+          list.replaceChildren(...names.map(name => {
+            const item = document.createElement('li');
+            item.textContent = name;
+            return item;
+          }));
+          section.hidden = names.length === 0;
+          if (names.length) anyNames = true;
+        });
+
+        sponsorsBlock.hidden = !anyNames;
+      };
+
       const loadCampaign = () => fetch('/api/campaign', { cache: 'no-store' })
         .then(response => (response.ok ? response.json() : null))
         .then(data => {
@@ -1538,6 +1624,7 @@
             teensFromSheet = data.teensJoined;
             renderTeens();
           }
+          if (data.sponsors) renderSponsors(data.sponsors);
         })
         .catch(() => { /* keep the numbers already rendered in the markup */ });
 
