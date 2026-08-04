@@ -4,11 +4,11 @@
   "rewrites": [
     {
       "source": "/prizes",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/donate",
-      "destination": "/index.html"
+      "destination": "/"
     }
   ]
 }
