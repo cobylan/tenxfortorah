@@ -1628,6 +1628,32 @@
         })
         .catch(() => { /* keep the numbers already rendered in the markup */ });
 
+      // --- Shareable deep links ------------------------------------------
+      // /prizes and /donate are rewritten to this page by vercel.json, so the
+      // URL survives in the address bar and the page decides what to show.
+      const route = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+      if (route === '/donate') {
+        openForm('donate');
+      } else if (route === '/prizes') {
+        // Instant, not smooth: a deep link should land you there. A smooth
+        // scroll started at load gets cancelled as the page settles, and
+        // animating 3,000px past the whole story is the wrong arrival anyway.
+        // scroll-padding-top on <html> keeps it clear of the fixed header.
+        const target = document.getElementById('prizes');
+        let landedAt = -1;
+        const land = () => {
+          target.scrollIntoView({ behavior: 'instant' });
+          landedAt = Math.round(window.scrollY);
+        };
+        requestAnimationFrame(land);
+        // Images finishing can move the target out from under us, so land
+        // again once everything has loaded — but only if the reader has not
+        // already started scrolling for themselves.
+        window.addEventListener('load', () => {
+          if (landedAt < 0 || Math.abs(window.scrollY - landedAt) < 4) land();
+        });
+      }
+
       renderTeens();
       loadCampaign();
       setInterval(loadCampaign, 60000);
